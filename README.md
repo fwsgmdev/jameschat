@@ -1,6 +1,6 @@
-# Jameschat
+# Jameschat — Modern Messaging, Simplified
 
-Jameschat is a responsive, dark-themed messaging interface for conversations and file sharing.
+A responsive, dark-themed messaging interface for conversations and file sharing.
 
 ## Features
 
