@@ -16,7 +16,7 @@ Open `index.html` in a browser. No build step or dependencies are required.
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the static app to GitHub Pages when changes are pushed to `main`. In repository settings, enable Pages and select **GitHub Actions** as the deployment source.
+The workflow in `.github/workflows/pages.yml` enables and deploys the static app to GitHub Pages when changes are pushed to `main`. If GitHub requires it, enable Pages in repository settings and select **GitHub Actions** as the deployment source.
 
 ## Prototype limitations
 
