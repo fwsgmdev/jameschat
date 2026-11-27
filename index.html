@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111a">
+    <title>Jameschat — messages that move with you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="rail" aria-label="Main navigation">
+        <a class="brand-mark" href="#" aria-label="Jameschat home">J</a>
+        <button class="rail-button active" aria-label="Messages" title="Messages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg>
+          <span class="rail-unread"></span>
+        </button>
+        <button class="rail-button" aria-label="Stories" title="Stories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M17.5 6.5h.01"/></svg>
+        </button>
+        <button class="rail-button" aria-label="Calls" title="Calls">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.5 8.3 10a14.8 14.8 0 0 0 5.7 5.7l2.5-1.7 3.7 2.8-.8 3.1a2 2 0 0 1-2.2 1.5C9.6 20.4 3.6 14.4 2.6 6.8A2 2 0 0 1 4.1 4.6l3.1-.8Z"/></svg>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-button" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1A1.7 1.7 0 0 0 4.2 12H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+        </button>
+        <button class="profile-avatar" aria-label="Your profile">J<span class="status-dot"></span></button>
+      </aside>
+
+      <section class="inbox-panel" aria-label="Conversations">
+        <div class="inbox-heading">
+          <div class="eyebrow">YOUR SPACE</div>
+          <div class="heading-row">
+            <h1>Messages</h1>
+            <button class="icon-button new-message" aria-label="New message" title="New message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            <input id="search-input" type="search" placeholder="Search messages" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="inbox-tabs" role="tablist" aria-label="Conversation filters">
+          <button class="tab active" role="tab" aria-selected="true">All <span id="all-count">0</span></button>
+          <button class="tab" role="tab" aria-selected="false">Unread</button>
+          <button class="tab" role="tab" aria-selected="false">Groups</button>
+        </div>
+
+        <div class="section-label"><span>CONVERSATIONS</span></div>
+        <div class="conversation-list" id="conversation-list"></div>
+        <div class="sidebar-footer">
+          <div class="sync-icon"><span></span></div>
+          <div><strong>Browser demo</strong><small>Chats reset on reload</small></div>
+          <button class="icon-button more-button" aria-label="More options">···</button>
+        </div>
+      </section>
+
+      <section class="chat-panel" aria-label="Chat">
+        <header class="chat-header">
+          <button class="mobile-back icon-button" aria-label="Back to conversations">‹</button>
+          <div id="header-avatar"></div>
+          <div class="header-person">
+            <div class="header-name-row"><h2 id="chat-title">Your messages</h2></div>
+            <div class="presence" id="chat-presence">Start a conversation to get chatting</div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" aria-label="Start voice call" title="Voice call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.5 8.3 10a14.8 14.8 0 0 0 5.7 5.7l2.5-1.7 3.7 2.8-.8 3.1a2 2 0 0 1-2.2 1.5C9.6 20.4 3.6 14.4 2.6 6.8A2 2 0 0 1 4.1 4.6l3.1-.8Z"/></svg></button>
+            <button class="icon-button" aria-label="Start video call" title="Video call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></button>
+            <span class="action-divider"></span>
+            <button class="icon-button" aria-label="Conversation details" title="Conversation details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+            <button class="icon-button" aria-label="More conversation options" title="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          </div>
+        </header>
+
+        <div class="message-area" id="message-area">
+          <div class="day-divider"><span id="day-label">Today</span></div>
+          <div class="message-list" id="message-list"></div>
+          <div class="drop-overlay" id="drop-overlay"><div class="drop-card"><span>↥</span><strong>Drop anything here</strong><small>Photos, videos, documents, and more</small></div></div>
+        </div>
+
+        <footer class="composer-wrap">
+          <div class="reply-preview" id="reply-preview" hidden></div>
+          <div class="composer">
+            <button class="composer-action attach-button" id="attach-button" aria-label="Attach files" title="Attach any file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.8 8.8a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L8.9 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+            </button>
+            <input id="file-input" type="file" multiple hidden>
+            <textarea id="message-input" rows="1" placeholder="Write a message..." aria-label="Write a message"></textarea>
+            <button class="composer-action emoji-button" aria-label="Add emoji" title="Add emoji">☺</button>
+            <button class="send-button" id="send-button" aria-label="Send message" title="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.4 18-3.7-7.9L2 9.4 21 3Z"/><path d="M9.9 13.1 21 3"/></svg>
+            </button>
+          </div>
+          <div class="composer-hint"><span><kbd>↵</kbd> to send <span class="hint-separator">·</span> <kbd>⇧ ↵</kbd> for new line</span><span class="demo-hint">Demo mode · No server connection</span></div>
+        </footer>
+      </section>
+
+      <aside class="details-panel" aria-label="Conversation details">
+        <button class="details-close icon-button" aria-label="Close conversation details">×</button>
+        <div class="details-profile" id="details-profile"><div class="detail-avatar avatar-new">J</div></div>
+        <h3 id="details-name">No conversation selected</h3>
+        <p id="details-handle">Choose or start a conversation</p>
+        <div class="profile-actions">
+          <button><span>♙</span>Profile</button><button><span>⌕</span>Search</button>
+        </div>
+        <div class="details-section">
+          <div class="details-section-title">Shared media <button>View all <span>→</span></button></div>
+          <div class="detail-empty">Shared photos and videos will appear here.</div>
+        </div>
+        <div class="details-section links-section">
+          <div class="details-section-title">Shared files <button>View all <span>→</span></button></div>
+          <div class="detail-empty">Files shared in this chat will appear here.</div>
+        </div>
+        <div class="details-section muted-section">
+          <span class="muted-icon">◷</span><div><strong>Disappearing messages</strong><small>Off</small></div><span>›</span>
+        </div>
+      </aside>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <dialog class="new-message-dialog" id="new-message-dialog">
+      <form id="new-message-form">
+        <div class="dialog-eyebrow">NEW CONVERSATION</div>
+        <h2>Who do you want to message?</h2>
+        <label for="new-message-name">Name</label>
+        <input id="new-message-name" name="name" type="text" maxlength="60" placeholder="Enter a name" required>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" id="cancel-new-message" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Start chatting</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
